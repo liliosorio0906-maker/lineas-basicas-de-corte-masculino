@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENA: Líneas Básicas de Corte Masculino</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Iconos Lucide (SVG Inline para máxima compatibilidad) -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --sena-green: #39A900;
+            --sena-blue: #00324D;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: var(--sena-blue);
+        }
+
+        .step-transition {
+            transition: all 0.4s ease-in-out;
+        }
+
+        .hidden-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .active-section {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Accesibilidad: Foco visible */
+        button:focus {
+            outline: 3px solid var(--sena-green);
+            outline-offset: 2px;
+        }
+
+        .card-sena {
+            border-left: 5px solid var(--sena-green);
+        }
+
+        /* Animación de la insignia */
+        @keyframes bounce-in {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); opacity: 1; }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }
+        .animate-badge {
+            animation: bounce-in 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header / Barra de Progreso -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 py-4">
+            <div class="flex justify-between items-center mb-2">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/SENA_logo.svg/1200px-SENA_logo.svg.png" alt="Logo SENA" class="h-12">
+                <div class="text-right">
+                    <span id="points-display" class="font-bold text-green-600">Puntos: 0</span>
+                    <p class="text-xs text-gray-500 uppercase tracking-widest">Barbería Profesional</p>
+                </div>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                <div id="progress-bar" class="bg-green-600 h-2.5 rounded-full transition-all duration-500" style="width: 25%"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-4xl mx-auto w-full p-4 md:p-8">
+        
+        <!-- MICRO 1: EL RETO (Gagné: Ganar atención y Recuerdo) -->
+        <section id="micro-1" class="active-section step-transition">
+            <div class="bg-white rounded-xl shadow-lg p-6 md:p-10 card-sena">
+                <span class="inline-block bg-orange-100 text-orange-700 text-xs font-bold px-3 py-1 rounded-full mb-4">MICRO 1: EL RETO (5 MIN)</span>
+                <h1 class="text-3xl font-bold mb-6 text-slate-800">¿Estás listo para el "Face-Chart" del día?</h1>
+                
+                <!-- Estímulo sorprendente -->
+                <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-8">
+                    <p class="text-blue-800 italic">"Sabías que el 85% de los clientes no regresan a una barbería no por el trato, sino porque el barbero no supo equilibrar las facciones del rostro con las líneas de corte."</p>
+                </div>
+
+                <!-- Desafío del día -->
+                <div class="bg-yellow-50 border-2 border-yellow-200 rounded-lg p-6 mb-8">
+                    <h2 class="flex items-center text-lg font-bold text-yellow-800 mb-3">
+                        <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="Vector"></path></svg>
+                        EL DESAFÍO: El cliente "Diamante"
+                    </h2>
+                    <p class="text-gray-700">Llega un cliente con rostro tipo <strong>diamante</strong> (pómulos anchos, frente y mentón estrechos). Exige un cambio de look que suavice sus ángulos. ¿Qué líneas de corte usarías para no acentuar más su mandíbula?</p>
+                </div>
+
+                <div class="flex justify-between items-center mt-8">
+                    <p class="text-sm text-gray-500 italic">Recuerda tus conocimientos previos sobre simetría facial.</p>
+                    <button onclick="navigate('micro-2')" class="bg-blue-900 hover:bg-blue-800 text-white font-bold py-3 px-8 rounded-lg transition-transform active:scale-95 shadow-md">
+                        Aceptar Desafío
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MICRO 2: EL CONTENIDO (Gagné: Objetivos, Presentación y Guía) -->
+        <section id="micro-2" class="hidden-section step-transition">
+            <div class="bg-white rounded-xl shadow-lg p-6 md:p-10 border-t-4 border-blue-900">
+                <span class="inline-block bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full mb-4">MICRO 2: EL CONTENIDO (10 MIN)</span>
+                
+                <h2 class="text-2xl font-bold mb-2">Fundamentos de las Líneas de Corte</h2>
+                <p class="text-gray-600 mb-8 italic">Objetivo: Identificar las líneas geométricas para estructurar cualquier corte masculino.</p>
+
+                <!-- Elemento Interactivo: TABS -->
+                <div class="border-b border-gray-200 mb-6">
+                    <nav class="flex space-x-8" aria-label="Tabs de contenido">
+                        <button onclick="switchTab('tab-vertical')" class="tab-btn border-b-2 border-blue-900 py-4 px-1 text-sm font-medium text-blue-900" id="btn-vertical">Líneas Verticales</button>
+                        <button onclick="switchTab('tab-horizontal')" class="tab-btn border-b-2 border-transparent py-4 px-1 text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300" id="btn-horizontal">Líneas Horizontales</button>
+                        <button onclick="switchTab('tab-oblicua')" class="tab-btn border-b-2 border-transparent py-4 px-1 text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300" id="btn-oblicua">Líneas Oblicuas</button>
+                    </nav>
+                </div>
+
+                <div id="tab-content" class="min-h-[250px] bg-slate-50 p-6 rounded-xl">
+                    <!-- Contenido Dinámico aquí -->
+                    <div id="tab-vertical" class="tab-panel">
+                        <h3 class="font-bold text-xl mb-3 text-blue-900">Líneas Verticales (90°)</h3>
+                        <p class="mb-4">Son las encargadas de <strong>eliminar peso</strong> y crear capas. Se utilizan principalmente en los laterales para conectar el corte.</p>
+                        <ul class="list-disc ml-5 space-y-2 text-gray-700">
+                            <li>Generan sensación de esbeltez.</li>
+                            <li>Ideales para rostros redondos.</li>
+                            <li>Técnica: Proyección perpendicular al cuero cabelludo.</li>
+                        </ul>
+                    </div>
+                    <div id="tab-horizontal" class="tab-panel hidden">
+                        <h3 class="font-bold text-xl mb-3 text-blue-900">Líneas Horizontales (0°)</h3>
+                        <p class="mb-4">Son líneas de <strong>máximo peso</strong>. Sirven para crear bases sólidas y perímetros definidos.</p>
+                        <ul class="list-disc ml-5 space-y-2 text-gray-700">
+                            <li>Aportan estabilidad visual.</li>
+                            <li>Uso común: En la nuca y contornos de la oreja.</li>
+                            <li>Cuidado: Pueden ensanchar visualmente el rostro.</li>
+                        </ul>
+                    </div>
+                    <div id="tab-oblicua" class="tab-panel hidden">
+                        <h3 class="font-bold text-xl mb-3 text-blue-900">Líneas Oblicuas / Diagonales</h3>
+                        <p class="mb-4">Son las líneas de <strong>transición y movimiento</strong>. Permiten suavizar cambios bruscos entre longitudes.</p>
+                        <ul class="list-disc ml-5 space-y-2 text-gray-700">
+                            <li>Diagonal Anterior: Lleva el cabello hacia el rostro.</li>
+                            <li>Diagonal Posterior: Aleja el cabello del rostro.</li>
+                            <li>Clave para el equilibrio en rostros tipo diamante.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Proporcionar Orientación (Tip SENA) -->
+                <div class="mt-8 flex items-start bg-green-50 p-4 rounded-lg">
+                    <div class="flex-shrink-0 bg-green-100 p-2 rounded-full mr-4 text-green-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <div>
+                        <span class="font-bold text-green-800 block">Pro-Tip de Barbería:</span>
+                        <p class="text-sm text-green-700">Siempre inicia el análisis desde la "Línea de Perfil" (división central) para asegurar simetría bilateral antes de trazar líneas de diseño.</p>
+                    </div>
+                </div>
+
+                <div class="flex justify-between mt-10">
+                    <button onclick="navigate('micro-1')" class="text-gray-500 font-bold py-2 px-4 border-b-2 border-transparent hover:border-gray-400">Anterior</button>
+                    <button onclick="navigate('micro-3')" class="bg-blue-900 hover:bg-blue-800 text-white font-bold py-3 px-8 rounded-lg shadow-md">Ir a la Práctica</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MICRO 3: LA APLICACIÓN (Gagné: Desempeño) -->
+        <section id="micro-3" class="hidden-section step-transition">
+            <div class="bg-white rounded-xl shadow-lg p-6 md:p-10">
+                <span class="inline-block bg-purple-100 text-purple-700 text-xs font-bold px-3 py-1 rounded-full mb-4">MICRO 3: LA APLICACIÓN (10 MIN)</span>
+                
+                <h2 class="text-2xl font-bold mb-6">Laboratorio Virtual: Trazado de Guía</h2>
+                <p class="text-gray-600 mb-8">El cliente diamante espera tu primer movimiento. Haz clic en las zonas correctas para definir la estructura.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <!-- Simulador Visual Simples -->
+                    <div class="relative bg-slate-200 rounded-2xl aspect-square flex items-center justify-center overflow-hidden border-4 border-slate-300">
+                        <!-- Emoji como asset para evitar URLs externas rotas -->
+                        <div class="text-[120px] filter drop-shadow-lg">🧔</div>
+                        
+                        <!-- Puntos de interacción (Canvas invisible o botones absolutos) -->
+                        <button onclick="selectPoint('parietal')" id="point-parietal" class="absolute top-1/4 right-1/4 w-6 h-6 bg-red-500 rounded-full animate-pulse focus:ring-4 ring-white"></button>
+                        <button onclick="selectPoint('nuca')" id="point-nuca" class="absolute bottom-1/4 left-1/2 -translate-x-1/2 w-6 h-6 bg-blue-500 rounded-full animate-pulse focus:ring-4 ring-white"></button>
+                        <button onclick="selectPoint('vertex')" id="point-vertex" class="absolute top-10 left-1/2 -translate-x-1/2 w-6 h-6 bg-green-500 rounded-full animate-pulse focus:ring-4 ring-white"></button>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div id="sim-feedback" class="p-4 bg-gray-100 rounded-lg text-sm min-h-[100px] flex items-center justify-center text-center italic text-gray-500">
+                            Haz clic en un punto de color para identificar la zona técnica.
+                        </div>
+                        
+                        <div id="action-guide" class="hidden space-y-4">
+                            <h4 class="font-bold text-slate-700">Paso a paso interactivo:</h4>
+                            <div class="flex items-center space-x-3 p-2 border-b">
+                                <span class="bg-blue-900 text-white w-6 h-6 rounded-full text-xs flex items-center justify-center">1</span>
+                                <span class="text-sm">Identificar zona Parietal para la transición.</span>
+                            </div>
+                            <div class="flex items-center space-x-3 p-2 border-b">
+                                <span class="bg-blue-900 text-white w-6 h-6 rounded-full text-xs flex items-center justify-center">2</span>
+                                <span class="text-sm">Trazar línea oblicua para suavizar pómulos.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between mt-10">
+                    <button onclick="navigate('micro-2')" class="text-gray-500 font-bold py-2 px-4 border-b-2 border-transparent hover:border-gray-400">Anterior</button>
+                    <button onclick="checkAppDone()" class="bg-blue-900 hover:bg-blue-800 text-white font-bold py-3 px-8 rounded-lg shadow-md">Finalizar Laboratorio</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MICRO 4: GAMIFICACIÓN (Gagné: Feedback, Evaluación y Transferencia) -->
+        <section id="micro-4" class="hidden-section step-transition">
+            <div class="bg-white rounded-xl shadow-lg p-6 md:p-10 border-b-8 border-green-600">
+                <span class="inline-block bg-green-100 text-green-700 text-xs font-bold px-3 py-1 rounded-full mb-4">MICRO 4: EVALUACIÓN Y CIERRE (5 MIN)</span>
+                
+                <h2 class="text-2xl font-bold mb-6">Quiz de Maestría Técnica</h2>
+                
+                <div id="quiz-container" class="space-y-6">
+                    <!-- Pregunta 1 -->
+                    <div class="quiz-item">
+                        <p class="font-semibold mb-4 text-slate-800">1. Para suavizar un rostro de diamante y equilibrar pómulos anchos, ¿qué línea es la más recomendada en los laterales?</p>
+                        <div class="grid grid-cols-1 gap-3">
+                            <button onclick="answerQuiz(1, true)" class="option-btn text-left p-4 rounded-lg border-2 border-gray-200 hover:bg-slate-50 transition-colors">A) Líneas Oblicuas con proyección media</button>
+                            <button onclick="answerQuiz(1, false)" class="option-btn text-left p-4 rounded-lg border-2 border-gray-200 hover:bg-slate-50 transition-colors">B) Líneas Horizontales marcadas</button>
+                            <button onclick="answerQuiz(1, false)" class="option-btn text-left p-4 rounded-lg border-2 border-gray-200 hover:bg-slate-50 transition-colors">C) Solo corte con máquina (sin líneas)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="results-area" class="hidden mt-10 text-center">
+                    <p class="text-xl mb-4">¡Evaluación completada!</p>
+                    <div id="final-score" class="text-4xl font-black text-blue-900 mb-6">80 / 100</div>
+                    <button onclick="showBadge()" id="claim-badge-btn" class="hidden mx-auto bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-10 rounded-full shadow-xl transform transition hover:scale-105">
+                        ¡RECLAMAR INSIGNIA SENA!
+                    </button>
+                </div>
+
+                <div class="mt-12 bg-slate-50 p-6 rounded-xl text-center">
+                    <h4 class="font-bold text-slate-700 mb-2">Transferencia al Campo Real</h4>
+                    <p class="text-sm text-slate-600">En tu próxima sesión presencial, aplica el trazado oblicuo en un modelo real y documenta el resultado en tu Face-Chart físico.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal de Insignia -->
+    <div id="badge-modal" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-[100] hidden p-4">
+        <div class="bg-white rounded-3xl p-8 max-w-sm w-full text-center shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-2 bg-green-600"></div>
+            <div class="animate-badge mb-6 inline-block">
+                <!-- SVG de Medalla -->
+                <svg class="w-32 h-32 text-yellow-500 mx-auto" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                </svg>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">¡Felicidades, Experto!</h2>
+            <p class="text-gray-600 mb-6">Has obtenido la <strong>Insignia de Competencia Técnica</strong> en Líneas Básicas de Corte Masculino.</p>
+            <div class="text-xs text-gray-400 mb-6 uppercase">ID Certificado: BARB-2024-SENA</div>
+            <button onclick="closeModal()" class="w-full bg-blue-900 text-white font-bold py-3 rounded-xl">Continuar con mi Formación</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-100 py-6 border-t mt-10">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <p class="text-xs text-slate-500 uppercase font-semibold">Servicio Nacional de Aprendizaje SENA - Centro de Comercio y Servicios</p>
+            <p class="text-[10px] text-slate-400 mt-2">© 2024 Guía Interactiva - Modelo Pedagógico Basado en Competencias</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- ESTADO GLOBAL ---
+        let state = {
+            currentStep: 'micro-1',
+            score: 0,
+            simPointsClicked: new Set(),
+            quizDone: false
+        };
+
+        // --- NAVEGACIÓN SPA ---
+        function navigate(sectionId) {
+            // Ocultar todas
+            document.querySelectorAll('section').forEach(s => {
+                s.classList.remove('active-section');
+                s.classList.add('hidden-section');
+            });
+
+            // Mostrar la deseada
+            const next = document.getElementById(sectionId);
+            next.classList.remove('hidden-section');
+            setTimeout(() => next.classList.add('active-section'), 10);
+            
+            // Actualizar barra de progreso
+            const steps = { 'micro-1': 25, 'micro-2': 50, 'micro-3': 75, 'micro-4': 100 };
+            document.getElementById('progress-bar').style.width = steps[sectionId] + '%';
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            state.currentStep = sectionId;
+        }
+
+        // --- LÓGICA MICRO 2 (TABS) ---
+        function switchTab(tabId) {
+            // Reset botones
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.remove('text-blue-900', 'border-blue-900');
+                b.classList.add('text-gray-500', 'border-transparent');
+            });
+            // Reset paneles
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+
+            // Activar actual
+            document.getElementById('btn-' + tabId.split('-')[1]).classList.add('text-blue-900', 'border-blue-900');
+            document.getElementById(tabId).classList.remove('hidden');
+        }
+
+        // --- LÓGICA MICRO 3 (SIMULADOR) ---
+        function selectPoint(zone) {
+            const feedback = document.getElementById('sim-feedback');
+            const guide = document.getElementById('action-guide');
+            
+            state.simPointsClicked.add(zone);
+            
+            const messages = {
+                'parietal': "<strong>Zona Parietal:</strong> Punto clave para la conexión. Aquí se decide el degradado.",
+                'nuca': "<strong>Zona de la Nuca:</strong> Área de limpieza y peso base. Fundamental para la línea horizontal de seguridad.",
+                'vertex': "<strong>Cúspide / Vertex:</strong> Zona de máxima longitud y dirección del peinado."
+            };
+
+            feedback.innerHTML = `<div class="text-blue-700 font-medium">${messages[zone]}</div>`;
+            feedback.classList.remove('italic', 'text-gray-500');
+            feedback.classList.add('bg-blue-50');
+
+            if (state.simPointsClicked.size >= 3) {
+                guide.classList.remove('hidden');
+                addPoints(20);
+            }
+        }
+
+        function checkAppDone() {
+            if (state.simPointsClicked.size < 3) {
+                alert("Explora todos los puntos de la cabeza (parietal, nuca y cúspide) antes de continuar.");
+                return;
+            }
+            navigate('micro-4');
+        }
+
+        // --- LÓGICA MICRO 4 (EVALUACIÓN) ---
+        function answerQuiz(qId, isCorrect) {
+            if (state.quizDone) return;
+            
+            const buttons = document.querySelectorAll('.option-btn');
+            buttons.forEach(b => b.disabled = true);
+
+            if (isCorrect) {
+                addPoints(80);
+                alert("¡Excelente! Has dominado el concepto de líneas oblicuas para rostros diamante.");
+            } else {
+                alert("¡Casi! Recuerda que las líneas horizontales ensanchan, y el rostro diamante ya tiene pómulos anchos. La respuesta era Líneas Oblicuas.");
+            }
+
+            state.quizDone = true;
+            showFinalResults();
+        }
+
+        function showFinalResults() {
+            document.getElementById('results-area').classList.remove('hidden');
+            document.getElementById('final-score').innerText = state.score + " / 100";
+            
+            if (state.score >= 100) {
+                document.getElementById('claim-badge-btn').classList.remove('hidden');
+            } else {
+                document.getElementById('results-area').innerHTML += `<p class="text-orange-600 font-bold mt-4">¡Buen intento! Necesitas 100 puntos para la insignia. Refresca para intentar de nuevo.</p>`;
+            }
+        }
+
+        // --- SISTEMA DE PUNTOS & MODAL ---
+        function addPoints(val) {
+            state.score += val;
+            document.getElementById('points-display').innerText = "Puntos: " + state.score;
+        }
+
+        function showBadge() {
+            document.getElementById('badge-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('badge-modal').classList.add('hidden');
+        }
+
+        // --- ACCESIBILIDAD KEYBOARD ---
+        document.addEventListener('keydown', (e) => {
+            if (e.key === "Escape") closeModal();
+        });
+
+    </script>
+</body>
+</html>
